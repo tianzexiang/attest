@@ -1,0 +1,8 @@
+{
+  "name": "__PROJECT_NAME__-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:e2e": "attest run --project __PROJECT_NAME__ --env test"
+  }
+}

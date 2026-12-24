@@ -1,0 +1,47 @@
+{
+  "name": "attest",
+  "version": "0.1.0",
+  "description": "Agent-first E2E runner with environment-aware login state, proxy isolation, and reports.",
+  "type": "module",
+  "bin": {
+    "attest": "./dist/bin/attest.mjs"
+  },
+  "exports": {
+    ".": "./dist/lib/index.mjs",
+    "./testerarmy": "./dist/lib/testerarmy.mjs"
+  },
+  "files": [
+    "dist/bin",
+    "dist/lib",
+    "dist/templates",
+    "dist/skill",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:dist": "node scripts/build-dist.mjs",
+    "install:skill": "node scripts/install-skill.mjs",
+    "test": "vitest run",
+    "test:integration": "vitest run --config vitest.integration.config.ts",
+    "test:all": "npm run test && npm run test:integration && npm run check:skill",
+    "typecheck": "tsc --noEmit",
+    "check:skill": "node scripts/check-skill.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.84",
+    "@e2e-dev/web": "0.15.4",
+    "commander": "^12.1.0",
+    "e2e": "0.22.0",
+    "playwright": "^1.49.0",
+    "zod": "^3.25.76",
+    "ai": "^7.0.162"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.5"
+  }
+}
